@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+<title>On My Way · Tech Career Tasters</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --ink:#F6F7FB;          /* page background (light) */
+    --ink-2:#FFFFFF;        /* cards / panels */
+    --ink-3:#E4E6F0;        /* borders / chips */
+    --ink-4:#CBCEDD;        /* hover borders */
+    --text:#1A1830;         /* dark ink text */
+    --muted:#56536E;        /* secondary text */
+    --faint:#8A88A0;        /* fainter text */
+    --accent:#E84A35;       /* set per sim */
+    --on-accent:#FFFFFF;    /* text on accent fills */
+    --good:#0F9E68;
+    --warn:#B9770A;
+    --display:'Bricolage Grotesque', system-ui, sans-serif;
+    --body:'DM Sans', system-ui, sans-serif;
+    --mono:'Space Mono', ui-monospace, monospace;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 520px at 88% -12%, rgba(232,74,53,.06), transparent 60%),
+      radial-gradient(760px 520px at -8% 10%, rgba(28,134,212,.05), transparent 55%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 18px 80px;}
+
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand .dot{width:13px;height:13px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(79,216,168,.18);flex:none;}
+  .brand b{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:1.02rem;}
+  .brand span{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:1px;}
+  .chip{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--ink-3);border-radius:999px;padding:6px 11px;white-space:nowrap;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:30px 0 26px;border-bottom:1px dashed var(--ink-3);}
+  .eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02;
+     font-size:clamp(2.1rem,7.4vw,4rem);margin:0;color:var(--text);}
+  h1 .em{color:var(--accent);}
+  .lede{max-width:48ch;color:var(--muted);font-size:clamp(1rem,2.6vw,1.18rem);margin:18px 0 0;}
+  .howto{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;}
+  .howto span{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);}
+  .howto .n{font-family:var(--mono);font-weight:700;color:var(--on-accent);background:var(--warn);width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:.72rem;flex:none;}
+
+  /* ---------- hub grid ---------- */
+  .sectlabel{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 16px;}
+  .sectlabel h2{font-family:var(--mono);font-weight:700;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0;}
+  .sectlabel em{font-style:normal;font-family:var(--mono);font-size:.7rem;color:var(--faint);}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));}
+  .card{position:relative;text-align:left;cursor:pointer;color:var(--text);
+        background:linear-gradient(180deg,#FFFFFF,#FBFBFE);
+        border:1px solid var(--ink-3);border-radius:var(--radius);padding:18px 18px 16px;
+        font-family:var(--body);overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--ink-4);box-shadow:0 16px 36px -20px rgba(20,22,55,.30);outline:none;}
+  .card:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 60%,transparent);}
+  .card .role{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+  .card .role .role-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;}
+  .card .role h3{font-family:var(--display);font-weight:700;font-size:1.16rem;letter-spacing:-.015em;margin:0;line-height:1.12;}
+  .card .hook{color:var(--muted);font-size:.92rem;margin:0 0 14px;min-height:2.4em;}
+  .card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .card .tier{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:6px;
+              color:var(--on-accent);background:var(--accent);font-weight:700;}
+  .card .mins{font-family:var(--mono);font-size:.66rem;color:var(--faint);}
+  .card .go{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--accent);display:flex;align-items:center;gap:5px;}
+  .card .go .arr{transition:transform .18s ease;}
+  .card:hover .go .arr{transform:translateX(3px);}
+
+  /* ---------- sim view ---------- */
+  .sim{animation:fade .35s ease both;}
+  .simbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px dashed var(--ink-3);margin-bottom:24px;}
+  .back{background:none;border:1px solid var(--ink-3);color:var(--text);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;
+        border-radius:9px;padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:border-color .15s,background .15s;}
+  .back:hover,.back:focus-visible{border-color:var(--accent);outline:none;}
+  .simbar .now{margin-left:auto;font-family:var(--mono);font-size:.66rem;color:var(--faint);display:flex;align-items:center;gap:7px;}
+  .simbar .now .live{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite;}
+
+  .simhead{display:flex;align-items:center;gap:11px;margin-bottom:6px;}
+  .simhead .sd{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none;}
+  .simhead h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:clamp(1.5rem,5vw,2.1rem);margin:0;}
+  .simrole{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 18px;}
+
+  .panel{background:var(--ink-2);border:1px solid var(--ink-3);border-radius:var(--radius);padding:20px 20px;}
+  .panel .ptitle{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 12px;}
+  .scene{font-size:1.04rem;color:var(--text);}
+  .log{margin-top:16px;border-top:1px solid var(--ink-3);padding-top:14px;display:grid;gap:7px;}
+  .log .lrow{display:flex;gap:9px;font-family:var(--mono);font-size:.78rem;color:var(--muted);}
+  .log .lrow b{color:var(--accent);flex:none;}
+
+  .btn{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:-.01em;border:none;cursor:pointer;
+       background:var(--accent);color:var(--on-accent);border-radius:12px;padding:14px 22px;transition:transform .14s ease,filter .14s ease;
+       display:inline-flex;align-items:center;gap:9px;}
+  .btn:hover,.btn:focus-visible{filter:brightness(1.08);transform:translateY(-2px);outline:none;}
+  .btn:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent);}
+  .btn.ghost{background:none;color:var(--text);border:1px solid var(--ink-3);}
+  .btn.ghost:hover{border-color:var(--accent);filter:none;}
+  .actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;}
+
+  /* steps */
+  .qcount{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 9px;}
+  .qtext{font-family:var(--display);font-weight:700;font-size:clamp(1.18rem,3.6vw,1.5rem);letter-spacing:-.015em;line-height:1.2;margin:0 0 20px;}
+  .opts{display:grid;gap:11px;}
+  .opt{position:relative;text-align:left;cursor:pointer;color:var(--text);font-family:var(--body);font-size:1rem;line-height:1.4;
+       background:var(--ink-2);border:1px solid var(--ink-3);border-radius:13px;padding:15px 16px 15px 46px;transition:border-color .15s,background .15s,transform .12s;}
+  .opt::before{content:"";position:absolute;left:15px;top:16px;width:18px;height:18px;border-radius:6px;border:2px solid var(--ink-4);transition:border-color .15s,background .15s;}
+  .opt:hover,.opt:focus-visible{border-color:var(--accent);outline:none;transform:translateX(2px);}
+  .opt:hover::before,.opt:focus-visible::before{border-color:var(--accent);}
+  .opt:disabled{cursor:default;opacity:1;}
+  .opt.chosen{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--ink-2));}
+  .opt.chosen::before{background:var(--accent);border-color:var(--accent);}
+  .opt.dim{opacity:.42;}
+
+  .fb{margin-top:18px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--ink-2));
+      border-radius:0 12px 12px 0;padding:14px 16px;animation:fade .3s ease both;}
+  .fb .tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;}
+  .fb.best .tag{color:var(--good);}
+  .fb.mid .tag{color:var(--warn);}
+  .fb p{margin:0;color:var(--text);font-size:.98rem;}
+
+  /* reveal */
+  .reveal{animation:fade .4s ease both;}
+  .stamp-wrap{display:flex;justify-content:center;margin:6px 0 26px;}
+  .stamp{font-family:var(--display);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(1.5rem,6vw,2.4rem);
+         color:var(--accent);border:4px solid var(--accent);border-radius:14px;padding:10px 22px;transform:rotate(-5deg);
+         box-shadow:0 0 0 0 var(--accent);animation:stampin .5s cubic-bezier(.2,1.4,.4,1) both;opacity:.96;}
+  .tally{text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--muted);margin:-14px 0 28px;}
+  .tally b{color:var(--good);}
+  .lesson{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.4vw,1.5rem);line-height:1.32;letter-spacing:-.015em;
+          text-align:center;max-width:30ch;margin:0 auto 30px;}
+  .verdicts{display:grid;gap:13px;grid-template-columns:1fr 1fr;margin-bottom:24px;}
+  .vc{border-radius:14px;padding:16px;border:1px solid var(--ink-3);background:var(--ink-2);}
+  .vc .vh{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 9px;display:flex;align-items:center;gap:7px;}
+  .vc.love{border-color:color-mix(in srgb,var(--good) 45%,var(--ink-3));}
+  .vc.love .vh{color:var(--good);}
+  .vc.nope .vh{color:var(--muted);}
+  .vc p{margin:0;font-size:.96rem;color:var(--text);}
+  .det{display:grid;gap:13px;grid-template-columns:1fr 1fr;}
+  .det .panel{padding:16px 16px;}
+  .det .ptitle{margin-bottom:9px;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;}
+  .tags span{font-family:var(--mono);font-size:.66rem;color:var(--muted);background:var(--ink-3);border-radius:7px;padding:4px 9px;}
+  .pathtext{font-size:.92rem;color:var(--muted);margin:0;}
+
+  footer{margin-top:54px;padding-top:20px;border-top:1px dashed var(--ink-3);color:var(--faint);font-size:.78rem;}
+  footer b{color:var(--muted);font-weight:600;}
+
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  @keyframes stampin{0%{transform:rotate(-5deg) scale(2.4);opacity:0;}60%{opacity:1;}100%{transform:rotate(-5deg) scale(1);opacity:.96;}}
+
+  @media (max-width:560px){
+    .verdicts,.det{grid-template-columns:1fr;}
+    .wrap{padding:18px 15px 64px;}
+    .chip{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    .card:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <div><b>On My Way</b><span>Career Tasters</span></div>
+    </div>
+    <div class="chip">Prototype · NYC Discover OMW</div>
+  </div>
+  <div id="app"></div>
+  <footer>
+    <b>Nano work simulations</b> — try a slice of a real tech job in under 20 minutes, then decide if it's you.
+    Prototype built for the National Youth Council's <i>Discover On My Way</i> taster format. Sample scenarios for illustration.
+  </footer>
+</div>
+
+<script>
+const SIMS = [
+  {
+    id:"swe", role:"Software Engineer", accent:"#E84A35", mins:"~15 min", tier:"Starter",
+    hook:"The app is down at 2 a.m. and 40,000 people can't order dinner. You're on call.",
+    skills:["Debugging","Systems thinking","Calm under pressure"],
+    paths:"Poly Diploma in IT / Computer Engineering → CS or Computer Engineering at NUS, NTU, SMU, SUTD. SkillsFuture coding bootcamps for switchers.",
+    scene:"<b>2:04 a.m.</b> Your phone buzzes. <b>MakanNow</b> — a food delivery app — is down. Checkout is failing, orders aren't going through, 40,000 hungry users are refreshing. You're the on-call engineer.<br><br><b>Incident log:</b><br>· Payment service: timeout<br>· Database: <b>98% connections used</b><br>· Last code change: <b>1:50 a.m.</b> — new discount feature",
+    steps:[
+      {q:"Every minute counts. What do you check first?", opts:[
+        {t:"The code change that shipped at 1:50 a.m.", lvl:"best", fb:"Smart. The golden rule of on-call: suspect what <em>just changed</em>. Fourteen minutes before the outage someone shipped a discount feature — that's your prime suspect."},
+        {t:"The scary \"Database: 98% connections\" alert.", lvl:"mid", fb:"Reasonable instinct — but 98% is likely a <em>symptom</em>, not the cause. Always ask what changed right before things broke: the 1:50 a.m. deploy. Chase the change first."},
+        {t:"Restart everything and hope it fixes itself.", lvl:"low", fb:"The classic panic move. Sometimes it even works — but you learn nothing and it can come right back. Pros narrow down <em>why</em> before swinging the hammer."}
+      ]},
+      {q:"Found it: the new discount code opens a database connection every loop and never closes them — that's why connections maxed out. Now what?", opts:[
+        {t:"Roll back the 1:50 a.m. change, investigate properly in the morning.", lvl:"best", fb:"The senior move. Boring and correct beats clever and risky at 2 a.m. Get users back online now, fix it cleanly when you're awake."},
+        {t:"Write a quick patch live and push it right now.", lvl:"mid", fb:"Tempting — but editing code half-asleep under pressure is how outage #2 happens. Rolling back is faster and safer; do the real fix tomorrow."}
+      ]}
+    ],
+    lesson:"Engineering at 2 a.m. isn't writing beautiful code — it's staying calm, narrowing down with incomplete info, and choosing the safe, reversible move.",
+    love:"you enjoy the detective work of figuring out \"why is this broken?\"",
+    nope:"ambiguity and pressure stress you out more than they excite you."
+  },
+  {
+    id:"pm", role:"Product Manager", accent:"#C98309", mins:"~15 min", tier:"Deeper",
+    hook:"Five things to build. Time for two. Everyone thinks theirs is number one.",
+    skills:["Prioritisation","Stakeholder comms","Impact vs effort"],
+    paths:"Often a step after a few years in engineering, design, or analytics. Information Systems, Business Analytics, or CS backgrounds are common — plus product internships.",
+    scene:"You're the PM for a student study app. The next sprint has room for about <b>2 features</b>. Five requests are on the board — and your loudest stakeholder keeps DM-ing about theirs.<br><br><b>On the board:</b><br>· Dark mode — impact <b>med</b>, effort <b>S</b><br>· Offline notes — impact <b>high</b>, effort <b>M</b><br>· AI essay grader — impact <b>high</b>, effort <b>L</b><br>· Custom app-icon colours <em>(stakeholder fav)</em> — impact <b>low</b>, effort <b>S</b><br>· Group study rooms — impact <b>high</b>, effort <b>M</b>",
+    steps:[
+      {q:"Think impact for the effort. Which pair do you ship?", opts:[
+        {t:"Offline notes + Group study rooms", lvl:"best", fb:"Strong call. Both are high-impact for medium effort — the sweet spot. The AI essay grader is high-impact too, but Large effort would eat the whole sprint."},
+        {t:"AI essay grader only", lvl:"mid", fb:"Bold — but a Large likely swallows the entire sprint and ships nothing else. Two medium wins often beat one risky mega-feature."},
+        {t:"Dark mode + custom icon colours", lvl:"low", fb:"Cheap and easy — but low impact. Easy ≠ valuable. Shipping busywork is one of the quiet traps of the job."}
+      ]},
+      {q:"The loud stakeholder's icon-colours idea didn't make the cut. Pick your one-line reply.", opts:[
+        {t:"\"Parked, not dropped — it's low impact for now, so I've slotted higher-value work first. Let's revisit next sprint.\"", lvl:"best", fb:"Exactly the register: honest, reasoned, kind — and it keeps the door open. \"Parked\" respects them without saying yes."},
+        {t:"\"No. It's not important.\"", lvl:"mid", fb:"Accurate, but you'll pay for it. PM runs on trust — the <em>how</em> of saying no matters as much as the no."},
+        {t:"\"Sure, I'll squeeze it in!\"", lvl:"low", fb:"The people-pleaser trap. Say yes to everything and your high-value work slips. Saying \"not yet\" kindly is the actual skill."}
+      ]}
+    ],
+    lesson:"Product management is the art of \"no\" and \"not yet\" — said with a reason, kept kind. It's judgment and communication, not bossing engineers around.",
+    love:"you like connecting what users need to what the team builds.",
+    nope:"disappointing people or living in constant trade-offs drains you."
+  },
+  {
+    id:"ux", role:"UX / UI Designer", accent:"#1C86D4", mins:"~20 min", tier:"Starter",
+    hook:"Users keep tapping the wrong button and rage-quitting. It's your design. Fix it.",
+    skills:["Empathy","Visual hierarchy","Problem framing"],
+    paths:"Diplomas in UX / Interaction / Communication Design (poly); degrees at LASALLE, NAFA, NUS (Design & Engineering), SUTD. A strong portfolio matters more than perfect grades.",
+    scene:"On your checkout screen, <b>1 in 5 users tap \"Cancel\" when they mean \"Pay.\"</b> Support is flooded.<br><br>Right now both buttons are the <b>same size, same grey,</b> sitting side by side.<br><br>A user wrote in: <em>\"I tapped the left one and it cancelled my whole order!\"</em>",
+    steps:[
+      {q:"What's the actual problem here?", opts:[
+        {t:"The two buttons look identical and equally important.", lvl:"best", fb:"Yes. When the \"oops\" button looks just as inviting as the \"yes\" button, people misfire. The screen isn't guiding anyone."},
+        {t:"Users aren't reading carefully.", lvl:"low", fb:"Easy to blame the user — but if 20% make the same mistake, it's the <em>design</em> talking. Good designers fix the screen, not the human."},
+        {t:"The checkout needs more instructions.", lvl:"mid", fb:"More text rarely fixes a layout problem — people skim. The fix here is visual hierarchy, not a paragraph."}
+      ]},
+      {q:"Pick your redesign.", opts:[
+        {t:"Make \"Pay\" big and bold in the accent colour; shrink \"Cancel\" to a small text link below.", lvl:"best", fb:"Clean. You've made the main action obvious and demoted the destructive one. That simplicity <em>is</em> the craft."},
+        {t:"Add an \"Are you sure?\" popup after every tap.", lvl:"mid", fb:"It works — but now everyone gets friction to fix a problem for some. Confirmations are a band-aid; fixing the hierarchy is the cure."},
+        {t:"Make both buttons even bigger.", lvl:"low", fb:"Bigger targets, same confusion — they're still equally loud. Size helps only when it signals which action matters more."}
+      ]}
+    ],
+    lesson:"Design isn't decoration — it's removing the moment a human gets confused. The best fix is often dead simple, and that restraint is the skill.",
+    love:"you notice bad doors, confusing apps and signs that don't make sense — and want to fix them.",
+    nope:"you'd rather be handed the spec than figure out what people actually need."
+  },
+  {
+    id:"data", role:"Data Analyst", accent:"#0F9E68", mins:"~15 min", tier:"Deeper",
+    hook:"Signups fell 30% last week. The CEO wants an answer by lunch. The data won't just tell you.",
+    skills:["Hypothesis-forming","Spotting anomalies","Data storytelling"],
+    paths:"Diplomas in Data Science / Analytics; degrees in Business Analytics, Statistics, CS or Economics. SQL plus spreadsheets is the universal starter kit.",
+    scene:"You're the analyst at a fitness app. New signups fell <b>~30%</b> last week. The CEO wants an answer by lunch.<br><br><b>Your dashboard, by week:</b><br>· W1 — signups 1,000 · ad spend $5k · rating <b>4.6</b><br>· W2 — signups 980 · ad spend $5k · rating <b>4.6</b><br>· W3 — signups <b>690</b> · ad spend $5k · rating <b>2.9</b><br><span style='color:var(--faint)'>(an iOS app update shipped Monday of W3)</span>",
+    steps:[
+      {q:"Ad spend didn't change. What do you investigate first?", opts:[
+        {t:"The app-store rating — it cratered from 4.6 to 2.9 in W3.", lvl:"best", fb:"Nailed it. Same ad spend, far fewer signups, and the rating tanked the <em>same week</em> as the iOS update. Bad reviews scare off downloaders."},
+        {t:"The signup number — maybe it's just a fluke.", lvl:"mid", fb:"A 30% drop with steady spend isn't noise. Don't stop at <em>what</em> dropped — hunt for the column that explains <em>why</em>. The rating is screaming."},
+        {t:"Ask to increase the ad budget.", lvl:"low", fb:"Spending more to pour users onto a 2.9-star app just burns money faster. Find the leak before turning up the tap."}
+      ]},
+      {q:"Pick the one-line insight you'd send the team.", opts:[
+        {t:"\"Signups −30% in W3, tracking exactly with our rating falling to 2.9 after Monday's iOS update — likely the cause. Suggest we check the update reviews ASAP.\"", lvl:"best", fb:"That's the job: not just the number, but the <em>why</em> and a clear <em>so-what</em> a busy human can act on."},
+        {t:"\"Signups are down 30% this week.\"", lvl:"mid", fb:"True — but that's the question, not the answer. Anyone can read the chart; your value is the story behind it."}
+      ]}
+    ],
+    lesson:"Data never hands you the answer — it hands you a clue. The job is forming a hypothesis, then turning it into a story people can act on.",
+    love:"you like puzzles and that click when scattered numbers suddenly make sense.",
+    nope:"you want clear instructions rather than open-ended \"go find out.\""
+  },
+  {
+    id:"cyber", role:"Cybersecurity Analyst", accent:"#7A45D6", mins:"~15 min", tier:"Starter",
+    hook:"Four alerts just lit up. One is a real attacker. Three are noise. Go.",
+    skills:["Pattern recognition","Risk judgment","Prioritisation"],
+    paths:"Diplomas in Cybersecurity / Infocomm Security; degrees in CS or Information Security. Certs (Security+ and similar) are valued, with strong demand across SG industry and CSA.",
+    scene:"You're in the Security Operations Centre. Four alerts just lit up. Cry wolf too often and people tune you out; miss the real one and company data walks out the door. Triage — fast.",
+    steps:[
+      {q:"Which alert is the most urgent threat?", opts:[
+        {t:"A login from Singapore, then another from 8,000 km away 3 minutes later.", lvl:"best", fb:"Good eye — \"impossible travel.\" Nobody flies that fast. Either the account's stolen or someone's tunnelling in. This one's real."},
+        {t:"A normal login during office hours.", lvl:"mid", fb:"That's your baseline — the boring \"all clear.\" Knowing what <em>normal</em> looks like is how you spot what isn't. Keep scanning."},
+        {t:"A new staff member resetting their own password.", lvl:"low", fb:"Routine and self-initiated — low risk. The art is not drowning the real threats in false alarms like this one."}
+      ]},
+      {q:"You also spot 500 failed logins on one account in 60 seconds — then a success, and that account starts downloading files. What do you do?", opts:[
+        {t:"Lock the account now, then escalate to your lead with a note.", lvl:"best", fb:"Right order: stop the bleeding first, then escalate. That's a brute-force attempt that <em>worked</em> — contain it immediately."},
+        {t:"Email the user to ask if it's them.", lvl:"mid", fb:"Too slow — if it's an attacker, files are leaving while you wait for a reply. Contain first, ask questions after."},
+        {t:"Wait and watch a little longer.", lvl:"low", fb:"Watching while data downloads is how a small incident becomes the headline. When it's clearly malicious, act."}
+      ]}
+    ],
+    lesson:"Cyber is pattern recognition plus judgment under alert fatigue. The villain isn't a hoodie — it's the boring email and the 500 failed logins. Stay calm, skeptical, fast.",
+    love:"you like spotting what's off and thinking like both attacker and defender.",
+    nope:"repetitive triage and false alarms would bore or frustrate you."
+  },
+  {
+    id:"ml", role:"AI / ML Engineer", accent:"#D24693", mins:"~20 min", tier:"Deeper",
+    hook:"Your AI keeps making the same dumb mistake. The fix isn't more code — it's better data.",
+    skills:["Pattern analysis","Edge-case thinking","Ethical judgment"],
+    paths:"CS / AI / Data Science degrees (NUS, NTU, SMU, SUTD) with a strong maths and stats foundation. Often built on a software or data-analyst base.",
+    scene:"Your AI auto-flags harmful comments on a teen forum. It's misfiring. Here's what it just did:<br><br>· <em>\"I hate Mondays 😩\"</em> → <b>DELETED</b><br>· <em>\"going to kill this exam!\"</em> → <b>DELETED</b><br>· <em>\"you're worthless, nobody likes you\"</em> → allowed<br>· <em>\"I've been feeling really low lately\"</em> → <b>DELETED</b>",
+    steps:[
+      {q:"Why is it getting this so wrong?", opts:[
+        {t:"It's matching banned words (\"hate\", \"kill\"), not meaning or intent.", lvl:"best", fb:"Exactly. It sees \"kill\" in \"kill this exam\" and nukes it, while real cruelty in everyday words sails through. It has no sense of <em>context</em>."},
+        {t:"The AI is just broken — rewrite the code.", lvl:"mid", fb:"It's not the code — it's what the model <em>learned</em> from. The pattern is keyword-matching. More code won't teach context; better examples will."},
+        {t:"Teens type weirdly, nothing you can do.", lvl:"low", fb:"Giving up isn't it. The misfires follow a clear pattern — keywords over context — and patterns are fixable with the right data."}
+      ]},
+      {q:"How do you fix it?", opts:[
+        {t:"Add lots of labelled examples that show context — supportive messages kept, disguised cruelty flagged.", lvl:"best", fb:"Yes — you teach by example. Show it that \"kill this exam\" is fine while genuine abuse is not, and it learns intent over keywords."},
+        {t:"Just add more banned words to the blocklist.", lvl:"low", fb:"That makes it worse — more innocent messages get nuked while clever abuse still slips through. You can't keyword your way to understanding."}
+      ]}
+    ],
+    lesson:"Most real ML work isn't fancy maths — it's the patient craft of feeding the model good, fair examples and noticing when \"garbage in\" becomes \"garbage out.\" Bias usually lives in the data, not the algorithm.",
+    love:"you're fascinated by how machines learn — and you care about getting it fair, not just accurate.",
+    nope:"painstaking data work sounds tedious. There's a lot of it."
+  },
+  {
+    id:"devops", role:"DevOps / Cloud Engineer", accent:"#DD6F12", mins:"~15 min", tier:"Deeper",
+    hook:"The new feature is ready for a million users. One bad release could take it all down.",
+    skills:["Risk management","Systems thinking","Automation mindset"],
+    paths:"CS or Computer Engineering plus cloud certs (AWS / Azure / GCP). Usually grows out of a software-engineering start.",
+    scene:"You're responsible for releasing a big update to a <b>banking app used by 1,000,000 people.</b> It passed testing — but \"tested\" never means \"guaranteed.\" How do you ship it?<br><br><b>Your options:</b><br>· <b>Big bang</b> — push to everyone at once.<br>· <b>Canary</b> — release to 1% first, watch, then widen.<br>· <b>Blue-green</b> — run old + new side by side, switch instantly.",
+    steps:[
+      {q:"Pick a deployment strategy for a high-stakes banking app.", opts:[
+        {t:"Canary — release to 1% of users first, watch the error rates, then widen.", lvl:"best", fb:"Smart for high stakes. If it's broken, only 1% feel it — and you catch it before the other 99% ever notice."},
+        {t:"Blue-green — run both versions, flip over, flip back instantly if needed.", lvl:"best", fb:"Also solid — you can switch back to the old version in seconds if something's wrong. Either choice shows you think in safety nets."},
+        {t:"Big bang — push to all million at once.", lvl:"low", fb:"Fast, and reckless for a banking app. One bug and <em>everyone's</em> money app breaks at the same moment. Pros shrink the blast radius."}
+      ]},
+      {q:"Pick your rollback plan.", opts:[
+        {t:"\"If error rates spike past our threshold, auto-roll back to the last good version.\"", lvl:"best", fb:"That's the reliability mindset: assume it <em>might</em> break, and make \"undo\" instant and automatic."},
+        {t:"\"If it breaks, we'll figure it out then.\"", lvl:"low", fb:"Hope is not a plan. The whole point of the role is deciding how to undo it <em>before</em> you press go."}
+      ]}
+    ],
+    lesson:"This is the reliability conscience of a tech team. The goal isn't shipping fast — it's shipping in a way you can undo in seconds. Boring on purpose; heroic at 3 a.m. when nothing breaks.",
+    love:"you like building safety nets and automating away tedious risk.",
+    nope:"you'd rather create features users see than infrastructure they never notice."
+  },
+  {
+    id:"founder", role:"Tech Founder", accent:"#5E9A0E", mins:"~20 min", tier:"Deeper",
+    hook:"You built it. Some people use it. Not enough. Push harder, or change course?",
+    skills:["Reading signals","Decisiveness","Customer empathy"],
+    paths:"No single route — but exposure helps: entrepreneurship modules, hackathons, accelerators, and building side projects. A natural feeder into NYC and Reactor-style programmes.",
+    scene:"You launched <b>StudyBuddy</b>, an app to match students into study groups. Two months in:<br><br>· <b>500 signups</b>, but only <b>30 still active</b>.<br>· Odd thing — those 30 barely touch the matching. They're glued to a <b>shared flashcard tool</b> you almost didn't build.<br><br>Users say: <em>\"study groups were meh\"</em> · <em>\"never found a good match\"</em> · <em>\"the flashcards are unreal, I use them daily.\"</em>",
+    steps:[
+      {q:"What does the data actually tell you?", opts:[
+        {t:"The flashcard tool is what people love — that's the real product hiding inside.", lvl:"best", fb:"You're reading the signal, not your ego. Weak overall numbers, but one feature has genuine daily pull. That spike is gold."},
+        {t:"We just need more signups for study groups.", lvl:"low", fb:"Pouring more people into a thing 94% abandon won't help. Listen to what users <em>do</em>, not what you hoped they'd do."},
+        {t:"Two months — too early to tell.", lvl:"mid", fb:"There's already a clear signal: daily flashcard use vs. abandoned matching. Founders who wait for \"certainty\" often run out of runway first."}
+      ]},
+      {q:"Pick your new one-line value proposition.", opts:[
+        {t:"\"We help students remember anything with flashcards they actually enjoy — so they walk into exams confident.\"", lvl:"best", fb:"Sharp: who, what and the payoff. You followed real traction into a focused pivot. That's how most successful startups actually find their product."},
+        {t:"\"We're a social platform connecting students for collaborative academic synergy.\"", lvl:"low", fb:"Vague, buzzwordy — and it doubles down on the part users ignored. A value prop should be plain and aimed at what people genuinely want."}
+      ]}
+    ],
+    lesson:"Founders rarely win with their first idea — they win by watching what users actually do, and being brave enough to change course. Following weak-but-real traction beats defending the original plan.",
+    love:"ambiguity excites you and you'd rather build than be told what to build.",
+    nope:"uncertainty and rejection feel more draining than energising."
+  }
+];
+
+const app = document.getElementById('app');
+let state = { view:"hub", sim:null, phase:"scene", step:0, choices:[], picked:null };
+
+function go(next){ Object.assign(state, next); render(); window.scrollTo({top:0, behavior:'smooth'}); }
+
+function nowStamp(){
+  const d = new Date();
+  let h = d.getHours(), m = String(d.getMinutes()).padStart(2,'0');
+  const ap = h>=12?'PM':'AM'; h = h%12||12;
+  return h+":"+m+" "+ap;
+}
+
+function render(){
+  if(state.view==="hub") return renderHub();
+  return renderSim();
+}
+
+function renderHub(){
+  const cards = SIMS.map((s,i)=>`
+    <button class="card" style="--accent:${s.accent}" data-sim="${s.id}" aria-label="Try ${s.role}">
+      <div class="role"><span class="role-dot"></span><h3>${s.role}</h3></div>
+      <p class="hook">${s.hook}</p>
+      <div class="meta">
+        <span class="tier">${s.tier}</span>
+        <span class="mins">${s.mins}</span>
+        <span class="go">Clock in <span class="arr">→</span></span>
+      </div>
+    </button>`).join("");
+
+  app.innerHTML = `
+    <section class="hero" style="--accent:#E84A35">
+      <p class="eyebrow">Tech industry · 8 roles</p>
+      <h1>Stop reading about tech jobs.<br><span class="em">Clock in</span> and try one.</h1>
+      <p class="lede">Each taster drops you into one real decision a tech professional has to make. Make the call, see what a pro would do — then decide if it's you.</p>
+      <div class="howto">
+        <span><span class="n">1</span> Pick a role</span>
+        <span><span class="n">2</span> Make the calls</span>
+        <span><span class="n">3</span> Get the honest read</span>
+      </div>
+    </section>
+    <div class="sectlabel"><h2>Choose your shift</h2><em>${SIMS.length} available</em></div>
+    <div class="grid">${cards}</div>`;
+
+  document.querySelectorAll('[data-sim]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const sim = SIMS.find(s=>s.id===b.dataset.sim);
+      go({view:"sim", sim, phase:"scene", step:0, choices:[], picked:null});
+    });
+  });
+}
+
+function logRows(){
+  if(!state.choices.length) return "";
+  const rows = state.choices.map((c,i)=>`<div class="lrow"><b>${String(i+1).padStart(2,'0')}</b><span>${c.t}</span></div>`).join("");
+  return `<div class="log">${rows}</div>`;
+}
+
+function renderSim(){
+  const s = state.sim;
+  const bar = `
+    <div class="simbar" style="--accent:${s.accent}">
+      <button class="back" id="back">← All roles</button>
+      <span class="now"><span class="live"></span> On shift · ${nowStamp()}</span>
+    </div>
+    <div class="simhead"><span class="sd"></span><h2>${s.role}</h2></div>
+    <p class="simrole">${s.tier} taster · ${s.mins}</p>`;
+
+  let body = "";
+
+  if(state.phase==="scene"){
+    body = `
+      <div class="panel">
+        <p class="ptitle">The situation</p>
+        <div class="scene">${s.scene}</div>
+      </div>
+      <div class="actions"><button class="btn" id="start">Start the shift →</button></div>`;
+  }
+
+  if(state.phase==="step"){
+    const st = s.steps[state.step];
+    const picked = state.picked;
+    const opts = st.opts.map((o,i)=>{
+      let cls="opt";
+      if(picked!==null){
+        if(i===picked) cls+=" chosen";
+        else cls+=" dim";
+      }
+      return `<button class="${cls}" data-opt="${i}" ${picked!==null?'disabled':''}>${o.t}</button>`;
+    }).join("");
+
+    let fb = "";
+    if(picked!==null){
+      const o = st.opts[picked];
+      const lvlClass = o.lvl==="best"?"best":(o.lvl==="mid"?"mid":"");
+      const tag = o.lvl==="best"?"Senior move":(o.lvl==="mid"?"Workable":"A pro would rethink this");
+      const last = state.step >= s.steps.length-1;
+      fb = `
+        <div class="fb ${lvlClass}">
+          <p class="tag">${tag}</p>
+          <p>${o.fb}</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="next">${last?"Finish shift →":"Next decision →"}</button>
+        </div>`;
+    }
+
+    body = `
+      <div class="panel">
+        <p class="qcount">Decision ${state.step+1} of ${s.steps.length}</p>
+        <p class="qtext">${st.q}</p>
+        <div class="opts">${opts}</div>
+        ${fb}
+        ${logRows()}
+      </div>`;
+  }
+
+  if(state.phase==="reveal"){
+    const strong = state.choices.filter(c=>c.lvl==="best").length;
+    const total = state.choices.length;
+    body = `
+      <div class="reveal">
+        <div class="stamp-wrap"><div class="stamp">Shift complete</div></div>
+        <p class="tally">You made the senior call on <b>${strong} of ${total}</b> decisions${strong===total?" — sharp instincts.":"."}</p>
+        <p class="lesson">${s.lesson}</p>
+        <div class="verdicts">
+          <div class="vc love"><p class="vh">♥ You might love this if</p><p>${s.love.charAt(0).toUpperCase()+s.love.slice(1)}</p></div>
+          <div class="vc nope"><p class="vh">○ Maybe not if</p><p>${s.nope.charAt(0).toUpperCase()+s.nope.slice(1)}</p></div>
+        </div>
+        <div class="det">
+          <div class="panel">
+            <p class="ptitle">Real skills you just used</p>
+            <div class="tags">${s.skills.map(k=>`<span>${k}</span>`).join("")}</div>
+          </div>
+          <div class="panel">
+            <p class="ptitle">Where it can lead (SG)</p>
+            <p class="pathtext">${s.paths}</p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" id="replay">Replay this shift</button>
+          <button class="btn" id="another">Try another role →</button>
+        </div>
+      </div>`;
+  }
+
+  app.innerHTML = `<section class="sim" style="--accent:${s.accent}">${bar}${body}</section>`;
+
+  const back = document.getElementById('back');
+  if(back) back.addEventListener('click',()=>go({view:"hub", sim:null, phase:"scene", step:0, choices:[], picked:null}));
+
+  const start = document.getElementById('start');
+  if(start) start.addEventListener('click',()=>go({phase:"step", step:0, picked:null}));
+
+  document.querySelectorAll('[data-opt]').forEach(b=>{
+    b.addEventListener('click',()=>{ go({picked:parseInt(b.dataset.opt,10)}); });
+  });
+
+  const next = document.getElementById('next');
+  if(next) next.addEventListener('click',()=>{
+    const st = s.steps[state.step];
+    const o = st.opts[state.picked];
+    const choices = state.choices.concat([{t:o.t, lvl:o.lvl}]);
+    if(state.step >= s.steps.length-1){
+      go({choices, phase:"reveal"});
+    } else {
+      go({choices, step:state.step+1, picked:null});
+    }
+  });
+
+  const replay = document.getElementById('replay');
+  if(replay) replay.addEventListener('click',()=>go({phase:"scene", step:0, choices:[], picked:null}));
+
+  const another = document.getElementById('another');
+  if(another) another.addEventListener('click',()=>go({view:"hub", sim:null, phase:"scene", step:0, choices:[], picked:null}));
+}
+
+render();
+</script>
+</body>
+</html>
